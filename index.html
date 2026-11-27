@@ -301,8 +301,8 @@ function checkoutEmail() {
   window.location.href = `mailto:aimotokopi@://gmail.com{subj}&body=${encodeURIComponent(pesan)}`;
 }
 function toggleAdmin() {
-  const pass = prompt("Masukkan PIN Admin Waus Wedang (Default: 1234):");
-  if (pass === "1234") { renderAdminList(); document.getElementById('adminOverlay').style.display = 'flex'; }
+  const pass = prompt("Masukkan PIN Admin Waus Wedang:");
+  if (pass === "123456") { renderAdminList(); document.getElementById('adminOverlay').style.display = 'flex'; }
   else if (pass !== null) alert("PIN salah!");
 }
 function closeAdmin() { document.getElementById('adminOverlay').style.display = 'none'; }
@@ -331,6 +331,7 @@ renderProducts();
 </script>
 </body>
 </html>
+
 
 
 
