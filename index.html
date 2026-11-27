@@ -191,12 +191,12 @@
 <script>
 const WA_NUMBER = "6282130121118";
 const DEFAULT_PRODUCTS = [
-  { id: 1, name: "Bahan Racik Wedang Uwuh Komplit (Isi 5)", cat: "Bahan Racik", price: 18000, img: "🌿", badge: "Terlaris", desc: "Racikan lengkap jahe kering, kayu secang, daun pala, cengkeh, kayu manis & gula batu." },
-  { id: 2, name: "Wedang Jahe Merah Gula Aren Kemasan (200g)", cat: "Wedang Kemasan", price: 22000, img: "🫖", badge: "Siap Seduh", desc: "Serbuk jahe merah pilihan dengan gula aren murni, praktis tinggal seduh air panas." },
-  { id: 3, name: "Bahan Racik Wedang Secang Rempah (Isi 5)", cat: "Bahan Racik", price: 16000, img: "🍂", badge: "", desc: "Serutan kayu secang merah alami dipadu serai, kapulaga, dan jahe hangat." },
-  { id: 4, name: "Wedang Bajigur & Bandrek Kemasan (5 Sachet)", cat: "Wedang Kemasan", price: 15000, img: "🥤", badge: "Favorit", desc: "Minuman tradisional khas Sunda hangat dan gurih dalam kemasan praktis." },
-  { id: 5, name: "Kayu Secang & Kapulaga Kering Murni (100g)", cat: "Bahan Racik", price: 14000, img: "🌱", badge: "", desc: "Bahan baku rempah kering berkualitas untuk campuran wedang atau jamu." },
-  { id: 6, name: "Paket Hemat Keluarga Waus Wedang (10 Bungkus)", cat: "Paket Hemat", price: 32000, img: "🎁", badge: "Hemat 15%", desc: "Campuran 5 bungkus Wedang Uwuh + 5 sachet Jahe Merah Aren untuk stok di rumah." }
+  { id: 1, name: "Bahan Racik Wedang Uwuh Komplit (Isi 5)", cat: "Bahan Racik", price: 18000, img: "images/uwuh.jpg", badge: "Terlaris", desc: "Racikan lengkap jahe kering, kayu secang, daun pala, cengkeh, kayu manis & gula batu." },
+  { id: 2, name: "Wedang Jahe Merah Gula Aren Kemasan (200g)", cat: "Wedang Kemasan", price: 22000, img: "images/jahe.jpg", badge: "Siap Seduh", desc: "Serbuk jahe merah pilihan dengan gula aren murni, praktis tinggal seduh air panas." },
+  { id: 3, name: "Bahan Racik Wedang Secang Rempah (Isi 5)", cat: "Bahan Racik", price: 16000, img: "images/secang.jpg", badge: "", desc: "Serutan kayu secang merah alami dipadu serai, kapulaga, dan jahe hangat." },
+  { id: 4, name: "Wedang Bajigur & Bandrek Kemasan (5 Sachet)", cat: "Wedang Kemasan", price: 15000, img: "images/bandrek.jpg", badge: "Favorit", desc: "Minuman tradisional khas Sunda hangat dan gurih dalam kemasan praktis." },
+  { id: 5, name: "Kayu Secang & Kapulaga Kering Murni (100g)", cat: "Bahan Racik", price: 14000, img: "images/rempah.jpg", badge: "", desc: "Bahan baku rempah kering berkualitas untuk campuran wedang atau jamu." },
+  { id: 6, name: "Paket Hemat Keluarga Waus Wedang (10 Bungkus)", cat: "Paket Hemat", price: 32000, img: "images/paket.jpg", badge: "Hemat 15%", desc: "Campuran 5 bungkus Wedang Uwuh + 5 sachet Jahe Merah Aren untuk stok di rumah." }
 ];
 
 let products = JSON.parse(localStorage.getItem('waus_wedang_prods')) || DEFAULT_PRODUCTS;
@@ -331,5 +331,6 @@ renderProducts();
 </script>
 </body>
 </html>
+
 
 
