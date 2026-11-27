@@ -301,9 +301,29 @@ function checkoutEmail() {
   window.location.href = `mailto:aimotokopi@://gmail.com{subj}&body=${encodeURIComponent(pesan)}`;
 }
 function toggleAdmin() {
-  const pass = prompt("Masukkan PIN Admin Waus Wedang:");
-  if (pass === "123456") { renderAdminList(); document.getElementById('adminOverlay').style.display = 'flex'; }
-  else if (pass !== null) alert("PIN salah!");
+  const lockUntil = parseInt(localStorage.getItem('waus_adm_lock') || '0');
+  if (Date.now() < lockUntil) {
+    const sisa = Math.ceil((lockUntil - Date.now()) / 60000);
+    return alert('Akses Admin terkunci karena terlalu banyak percobaan salah. Coba lagi dalam ' + sisa + ' menit.');
+  }
+  let salah = parseInt(localStorage.getItem('waus_adm_try') || '0');
+  const pass = prompt('Masukkan PIN Admin Waus Wedang (Sisa percobaan: ' + (5 - salah) + 'x):');
+  if (pass === null) return;
+  if (pass === '123456') {
+    localStorage.removeItem('waus_adm_try');
+    renderAdminList();
+    document.getElementById('adminOverlay').style.display = 'flex';
+  } else {
+    salah++;
+    if (salah >= 5) {
+      localStorage.setItem('waus_adm_lock', Date.now() + 15 * 60000);
+      localStorage.removeItem('waus_adm_try');
+      alert('PIN salah 5 kali! Akses Admin dikunci otomatis selama 15 menit.');
+    } else {
+      localStorage.setItem('waus_adm_try', salah);
+      alert('PIN salah! Sisa kesempatan mencoba: ' + (5 - salah) + ' kali lagi.');
+    }
+  }
 }
 function closeAdmin() { document.getElementById('adminOverlay').style.display = 'none'; }
 function renderAdminList() {
@@ -331,6 +351,8 @@ renderProducts();
 </script>
 </body>
 </html>
+
+
 
 
 
