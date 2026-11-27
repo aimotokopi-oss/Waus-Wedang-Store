@@ -139,7 +139,7 @@
 
 <footer>
   <div><strong>Waus Wedang</strong> — Melayani Pesanan Eceran & Grosir</div>
-  <div style="margin-top:6px;">WhatsApp Pemesanan: <strong>0821-3012-1118</strong> • <span class="admin-link" onclick="toggleAdmin()">Kelola Produk (Admin)</span></div>
+  <div style="margin-top:6px;">WhatsApp Pemesanan: <strong>0812-3456-7890</strong> • <span class="admin-link" onclick="toggleAdmin()">Kelola Produk (Admin)</span></div>
 </footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
   <div class="drawer">
@@ -189,7 +189,7 @@
   </div>
 </div>
 <script>
-const WA_NUMBER = "6282130121118";
+const WA_NUMBER = "6281234567890";
 const DEFAULT_PRODUCTS = [
   { id: 1, name: "Bahan Racik Wedang Uwuh Komplit (Isi 5)", cat: "Bahan Racik", price: 18000, img: "images/uwuh.jpg", badge: "Terlaris", desc: "Racikan lengkap jahe kering, kayu secang, daun pala, cengkeh, kayu manis & gula batu." },
   { id: 2, name: "Wedang Jahe Merah Gula Aren Kemasan (200g)", cat: "Wedang Kemasan", price: 22000, img: "images/jahe.jpg", badge: "Siap Seduh", desc: "Serbuk jahe merah pilihan dengan gula aren murni, praktis tinggal seduh air panas." },
@@ -274,7 +274,7 @@ function checkoutWA() {
   let pesan = `Halo *Waus Wedang*, saya ingin memesan:\n\n`, total = 0;
   cart.forEach((i, idx) => { const sub = i.price * i.qty; total += sub; pesan += `${idx + 1}. ${i.name} (${i.qty}x) = ${rp(sub)}\n`; });
   pesan += `\n*Total Pesanan: ${rp(total)}*\n--------------------------\n*Nama:* ${nama}\n*Alamat:* ${alamat}\n*Pembayaran:* ${bayar}\n\nTerima kasih!`;
-  window.open(`https://wa.me/6282130121118?text=${encodeURIComponent(pesan)}`, '_blank');
+  window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(pesan)}`, '_blank');
 }
 function buildOrderText() {
   if (cart.length === 0) { alert('Keranjang masih kosong!'); return null; }
@@ -331,6 +331,7 @@ renderProducts();
 </script>
 </body>
 </html>
+
 
 
 
