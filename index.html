@@ -270,7 +270,7 @@ function checkoutWA() {
   let pesan = `Halo *Waus Wedang*, saya ingin memesan:\n\n`, total = 0;
   cart.forEach((i, idx) => { const sub = i.price * i.qty; total += sub; pesan += `${idx + 1}. ${i.name} (${i.qty}x) = ${rp(sub)}\n`; });
   pesan += `\n*Total Pesanan: ${rp(total)}*\n--------------------------\n*Nama:* ${nama}\n*Alamat:* ${alamat}\n*Pembayaran:* ${bayar}\n\nTerima kasih!`;
-  window.open(`https://wa.me{WA_NUMBER}?text=${encodeURIComponent(pesan)}`, '_blank');
+  window.open(`https://wa.me/6282130121118?text=${encodeURIComponent(pesan)}`, '_blank');
 }
 function toggleAdmin() {
   const pass = prompt("Masukkan PIN Admin Waus Wedang (Default: 1234):");
@@ -303,3 +303,4 @@ renderProducts();
 </script>
 </body>
 </html>
+
