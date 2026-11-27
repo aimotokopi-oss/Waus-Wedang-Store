@@ -158,6 +158,10 @@
         <select id="custPay"><option>Transfer Bank / E-Wallet</option><option>COD (Bayar di Tempat)</option></select>
       </div>
       <button class="btn-wa" onclick="checkoutWA()">📲 Kirim Pesanan ke WhatsApp</button>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button type="button" onclick="copyOrderText()" style="flex:1;padding:10px;background:#f59e0b;color:#2c1810;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">📋 Salin Pesanan (SMS/Chat)</button>
+        <button type="button" onclick="checkoutEmail()" style="flex:1;padding:10px;background:#334155;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">✉️ Kirim via Email</button>
+      </div>
     </div>
   </div>
 </div>
@@ -272,6 +276,30 @@ function checkoutWA() {
   pesan += `\n*Total Pesanan: ${rp(total)}*\n--------------------------\n*Nama:* ${nama}\n*Alamat:* ${alamat}\n*Pembayaran:* ${bayar}\n\nTerima kasih!`;
   window.open(`https://wa.me/6282130121118?text=${encodeURIComponent(pesan)}`, '_blank');
 }
+function buildOrderText() {
+  if (cart.length === 0) { alert('Keranjang masih kosong!'); return null; }
+  const nama = document.getElementById('custName').value.trim();
+  const alamat = document.getElementById('custAddr').value.trim();
+  const bayar = document.getElementById('custPay').value;
+  if (!nama || !alamat) { alert('Mohon isi Nama Pembeli dan Alamat Pengiriman.'); return null; }
+  let pesan = `Halo *Waus Wedang*, saya ingin memesan:\n\n`, total = 0;
+  cart.forEach((i, idx) => { const sub = i.price * i.qty; total += sub; pesan += `${idx + 1}. ${i.name} (${i.qty}x) = ${rp(sub)}\n`; });
+  pesan += `\n*Total Pesanan: ${rp(total)}*\n--------------------------\n*Nama:* ${nama}\n*Alamat:* ${alamat}\n*Pembayaran:* ${bayar}\n\nTerima kasih!`;
+  return pesan;
+}
+function copyOrderText() {
+  const pesan = buildOrderText();
+  if (!pesan) return;
+  navigator.clipboard.writeText(pesan).then(() => {
+    alert('Rincian pesanan berhasil disalin! Silakan tempel (Paste) ke SMS, Telegram, atau chat tujuan.');
+  });
+}
+function checkoutEmail() {
+  const pesan = buildOrderText();
+  if (!pesan) return;
+  const subj = encodeURIComponent('Pesanan Baru Waus Wedang - ' + document.getElementById('custName').value.trim());
+  window.location.href = `mailto:aimotokopi@://gmail.com{subj}&body=${encodeURIComponent(pesan)}`;
+}
 function toggleAdmin() {
   const pass = prompt("Masukkan PIN Admin Waus Wedang (Default: 1234):");
   if (pass === "1234") { renderAdminList(); document.getElementById('adminOverlay').style.display = 'flex'; }
@@ -303,4 +331,5 @@ renderProducts();
 </script>
 </body>
 </html>
+
 
